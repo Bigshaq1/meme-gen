@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meme Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Templates and upload">
+      <div class="sidebar__head">
+        <span class="sidebar__title">Meme</span>
+      </div>
+
+      <div class="sidebar__section">
+        <span class="sidebar__label">Templates</span>
+        <div class="templates templates--rail" id="templatePresets" role="list"></div>
+      </div>
+
+      <div class="sidebar__footer">
+        <input type="file" id="imageInput" class="sr-only" accept="image/*" />
+        <label for="imageInput" class="upload-tile" title="Upload your own image">
+          <span class="upload-tile__icon" aria-hidden="true">+</span>
+          <span class="upload-tile__text">Upload</span>
+        </label>
+      </div>
+    </aside>
+
+    <main class="canvas-stage" aria-label="Canvas">
+      <div class="canvas-stage__inner">
+        <div class="canvas-stack-wrap">
+          <div class="canvas-stack is-hidden" id="canvasStack">
+            <canvas id="memeCanvas" width="800" height="600" aria-label="Meme image"></canvas>
+            <div id="textLayer" class="text-layer" aria-hidden="true"></div>
+          </div>
+          <p id="placeholder" class="placeholder">Pick a template or upload, then click the canvas to add text</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="dock-wrap">
+    <div class="dock" role="toolbar" aria-label="Editing tools">
+      <p class="dock-hint">Click the image to add text. Tap a box to type; drag to move (after a short drag). Corners resize, × deletes. Escape deselects.</p>
+
+      <div class="dock__group dock__group--compact">
+        <label class="dock-field dock-field--color">
+          <span class="dock-field__label">Fill (selection)</span>
+          <input type="color" id="textColor" value="#ffffff" title="Text fill for selected box" class="dock-color" />
+        </label>
+      </div>
+
+      <div class="dock__divider" aria-hidden="true"></div>
+
+      <button type="button" id="downloadBtn" class="dock-download" disabled>Export PNG</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
